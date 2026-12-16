@@ -6,15 +6,21 @@ Read Your Meter Pro water meters: cumulative and per-period water consumption
 
 1. In Gladys, open **Integrations**, then the external integrations store.
 2. Search for **Read Your Meter Pro** and click **Install**.
-3. Wait for the container to start: the integration shows up in the list.
+3. Wait for the container to start.
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Open the **Configuration** tab and enter the email and password of your Read Your Meter Pro account (the one of the mobile app). Set the refresh interval (15 minutes by default), then use **Test the connection**. The service is cloud only: the meters are read through the Read Your Meter Pro servers.
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+Run a scan: one device is created per water meter. Each has four sensors in m³: **total** index, consumption **today**, consumption **this month**, and the **forecast** for the month. History is kept for charts.
+
+## Scenes and dashboards
+
+- Trigger **New meter reading**: fired when a meter index changes (variables: total, daily, monthly).
+- Action **Refresh water readings**: reads all meters now (outputs: meters, total, daily).
+- Widget **Water consumption**: totals, today and month for each meter, with a Refresh button.
 
 ## Help
 

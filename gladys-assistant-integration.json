@@ -4,176 +4,223 @@
   "name": "Read Your Meter Pro",
   "description": {
     "en": "Read Your Meter Pro water meters: cumulative and per-period water consumption",
-    "fr": "Intégration Read Your Meter Pro pour Gladys Assistant.",
-    "de": "Read Your Meter Pro-Integration für Gladys Assistant.",
-    "es": "Integración de Read Your Meter Pro para Gladys Assistant."
+    "fr": "Compteurs d'eau Read Your Meter Pro : consommation cumulée et par période",
+    "de": "Read Your Meter Pro Wasserzähler: Gesamt- und Periodenverbrauch von Wasser",
+    "es": "Contadores de agua Read Your Meter Pro: consumo acumulado y por periodo"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-read-your-meter-pro:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-read-your-meter-pro/main/cover.png",
   "categories": ["energy"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
       },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
+      "description": {
+        "en": "Sign in with the account you use in the Read Your Meter Pro app. Your meters are then found automatically.",
+        "fr": "Connectez-vous avec le compte de l'application Read Your Meter Pro. Vos compteurs sont alors trouvés automatiquement.",
+        "de": "Melden Sie sich mit dem Konto der Read Your Meter Pro App an. Ihre Zähler werden dann automatisch gefunden.",
+        "es": "Inicie sesión con la cuenta de la app Read Your Meter Pro. Sus contadores se encontrarán automáticamente."
+      }
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "email",
+      "type": "string",
+      "label": {
+        "en": "Email",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "placeholder": {
+        "en": "you@example.com",
+        "fr": "vous@exemple.fr",
+        "de": "sie@beispiel.de",
+        "es": "usted@ejemplo.es"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the cloud is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du cloud, en secondes (une minute minimum).",
+        "de": "Wie oft die Cloud gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de la nube, en segundos (mínimo un minuto)."
       },
       "required": false,
-      "default": 300,
+      "default": 900,
       "min": 60,
-      "max": 3600
+      "max": 86400
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "new_reading",
+      "label": {
+        "en": "New meter reading",
+        "fr": "Nouveau relevé de compteur",
+        "de": "Neue Zählerablesung",
+        "es": "Nueva lectura de contador"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A water meter index changed since the last reading.",
+        "fr": "L'index d'un compteur d'eau a changé depuis le dernier relevé.",
+        "de": "Der Zählerstand eines Wasserzählers hat sich geändert.",
+        "es": "El índice de un contador de agua cambió desde la última lectura."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Meter",
+            "fr": "Compteur",
+            "de": "Zähler",
+            "es": "Contador"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
-          "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "key": "total",
+          "type": "number",
+          "label": {
+            "en": "Total (m³)",
+            "fr": "Total (m³)",
+            "de": "Gesamt (m³)",
+            "es": "Total (m³)"
+          }
+        },
+        {
+          "key": "daily",
+          "type": "number",
+          "label": {
+            "en": "Today (m³)",
+            "fr": "Aujourd'hui (m³)",
+            "de": "Heute (m³)",
+            "es": "Hoy (m³)"
+          }
+        },
+        {
+          "key": "monthly",
+          "type": "number",
+          "label": {
+            "en": "This month (m³)",
+            "fr": "Ce mois-ci (m³)",
+            "de": "Diesen Monat (m³)",
+            "es": "Este mes (m³)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_readings",
+      "label": {
+        "en": "Refresh water readings",
+        "fr": "Actualiser les relevés d'eau",
+        "de": "Wasserwerte aktualisieren",
+        "es": "Actualizar lecturas de agua"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read all meters from the cloud now.",
+        "fr": "Lit tous les compteurs depuis le cloud maintenant.",
+        "de": "Liest jetzt alle Zähler aus der Cloud.",
+        "es": "Lee ahora todos los contadores desde la nube."
+      },
+      "timeout_seconds": 60,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "meters",
+          "type": "number",
+          "label": {
+            "en": "Meters read",
+            "fr": "Compteurs lus",
+            "de": "Gelesene Zähler",
+            "es": "Contadores leídos"
+          }
+        },
+        {
+          "key": "total",
+          "type": "number",
+          "label": {
+            "en": "Total (m³)",
+            "fr": "Total (m³)",
+            "de": "Gesamt (m³)",
+            "es": "Total (m³)"
+          }
+        },
+        {
+          "key": "daily",
+          "type": "number",
+          "label": {
+            "en": "Today (m³)",
+            "fr": "Aujourd'hui (m³)",
+            "de": "Heute (m³)",
+            "es": "Hoy (m³)"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "water_summary",
+      "label": {
+        "en": "Water consumption",
+        "fr": "Consommation d'eau",
+        "de": "Wasserverbrauch",
+        "es": "Consumo de agua"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Total, daily and monthly water use of your meters.",
+        "fr": "Consommation d'eau totale, du jour et du mois de vos compteurs.",
+        "de": "Gesamt-, Tages- und Monatsverbrauch Ihrer Zähler.",
+        "es": "Consumo de agua total, diario y mensual de sus contadores."
+      },
+      "icon": "droplet",
+      "action_timeout_seconds": 60
     }
   ]
 }
