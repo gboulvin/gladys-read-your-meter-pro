@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-16
+
 ### Added
 
 - First version of the Read Your Meter Pro integration (cloud): one device per water meter with total, daily, monthly and forecast consumption in m³.
@@ -20,4 +22,5 @@ the notes of the version's GitHub Release.
 
 - The template demo devices, Open-Meteo weather code and their tests.
 
-[Unreleased]: https://github.com/gboulvin/gladys-read-your-meter-pro/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-read-your-meter-pro/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-read-your-meter-pro/releases/tag/v1.1.0
