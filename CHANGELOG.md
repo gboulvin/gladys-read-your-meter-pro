@@ -12,6 +12,12 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Read Your Meter Pro integration, created from the Gladys JavaScript template.
+- First version of the Read Your Meter Pro integration (cloud): one device per water meter with total, daily, monthly and forecast consumption in m³.
+- `new_reading` scene trigger, `refresh_readings` scene action and `water_summary` dashboard widget.
+- "Test the connection" action, Manifest texts in en, fr, de and es, docs and cover.
+
+### Removed
+
+- The template demo devices, Open-Meteo weather code and their tests.
 
 [Unreleased]: https://github.com/gboulvin/gladys-read-your-meter-pro/commits/main
